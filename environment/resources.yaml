@@ -1,0 +1,23 @@
+# Runtime dependencies for the academic language polish skill.
+#
+# Both src/verify_edits.py (deterministic verification gate) and
+# src/reproduce.py (self-check) run on the Python 3.9+ standard library only.
+# The polishing itself is performed by the LLM that loads this skill,
+# following the 7-step workflow in SKILL.md.
+
+python:
+  version: ">=3.9"
+  packages_required: []          # stdlib only
+
+packages_optional: []            # none
+
+skill_resources:
+  schema_and_rules:
+    - references/hedge-strength.md        # hedge level table (verify_edits mirrors it)
+    - references/register-guide.md        # register/tone quick reference
+    - references/terminology-template.md  # terminology table fields
+  examples:
+    - examples/polish-examples.md         # labeled original->revised examples (not case answers)
+  scripts:
+    - src/verify_edits.py                 # deterministic QA gate (exit 1 on hard errors)
+    - src/reproduce.py                    # self-check: file inventory + frontmatter
